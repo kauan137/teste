@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Site Interativo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #333;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background-color: #444;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      padding: 5px 10px;
+    }
+
+    nav a.active {
+      background-color: #008cba;
+      border-radius: 5px;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    #extra-content {
+      display: none;
+      margin-top: 20px;
+      background-color: #f4f4f4;
+      padding: 15px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      position: fixed;
+      width: 100%;
+      bottom: 0;
+    }
+
+    /* Estilo do Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.9);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+    }
+
+    .modal:active {
+      cursor: zoom-out;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bem-vindo ao Meu Site</h1>
+  </header>
+
+  <nav>
+    <a href="#" class="nav-link active">Início</a>
+    <a href="#" class="nav-link">Sobre</a>
+    <a href="#" class="nav-link">Contato</a>
+  </nav>
+
+  <main>
+    <h2>Conteúdo Principal</h2>
+    <p>Este é o conteúdo principal do seu site.</p>
+
+    <!-- Imagem com clique -->
+    <img src="minha-foto.jpg" alt="Foto engraçada" onclick="abrirModal(this)" />
+
+    <button onclick="toggleContent()">Mostrar Mais</button>
+
+    <div id="extra-content">
+      <p>Este é um conteúdo adicional que pode ser exibido ou ocultado com JavaScript.</p>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Meu Site. Todos os direitos reservados.
+  </footer>
+
+  <!-- Modal escondido -->
+  <div class="modal" id="imgModal" onclick="fecharModal()">
+    <img id="modalImg" src="" alt="Imagem em destaque" />
+  </div>
+
+  <script>
+    function toggleContent() {
+      const content = document.getElementById("extra-content");
+      const button = event.target;
+
+      if (content.style.display === "none" || content.style.display === "") {
+        content.style.display = "block";
+        button.textContent = "Mostrar Menos";
+      } else {
+        content.style.display = "none";
+        button.textContent = "Mostrar Mais";
+      }
+    }
+
+    const navLinks = document.querySelectorAll(".nav-link");
+    navLinks.forEach((link) => {
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+        navLinks.forEach((l) => l.classList.remove("active"));
+        this.classList.add("active");
+      });
+    });
+
+    // Abrir imagem em modal
+    function abrirModal(img) {
+      const modal = document.getElementById("imgModal");
+      const modalImg = document.getElementById("modalImg");
+      modalImg.src = img.src;
+      modal.style.display = "flex";
+    }
+
+    function fecharModal() {
+      document.getElementById("imgModal").style.display = "none";
+    }
+  </script>
+</body>
+</html>
